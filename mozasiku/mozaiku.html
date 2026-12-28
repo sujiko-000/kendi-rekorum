@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Mosaic Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">✳</span>
+      <div>
+        <h1>My Mosaic Studio</h1>
+        <p>YOUR PERSONAL PHOTO EDITOR</p>
+      </div>
+    </div>
+    <span class="version">BETA 01</span>
+  </header>
+
+  <main class="main-container">
+
+    <section class="editor-section">
+
+      <div class="section-heading">
+        <div>
+          <h2>Photo Editor</h2>
+          <p>写真を読み込んで、好きな場所をなぞってね。</p>
+        </div>
+      </div>
+
+      <div class="canvas-container" id="canvasContainer">
+        <div class="placeholder" id="placeholder">
+          <div class="placeholder-icon">＋</div>
+          <h3>写真を追加</h3>
+          <p>ここに写真を表示します</p>
+          <label for="imageInput" class="upload-button">
+            画像を選択
+          </label>
+        </div>
+
+        <canvas id="editorCanvas"></canvas>
+      </div>
+
+      <input
+        type="file"
+        id="imageInput"
+        accept="image/*"
+        hidden
+      >
+
+      <div class="image-actions">
+        <label for="imageInput" class="secondary-button">
+          ＋ 写真を変更
+        </label>
+        <button id="resetButton" class="secondary-button">
+          全消去
+        </button>
+      </div>
+
+    </section>
+
+    <section class="settings-section">
+
+      <div class="settings-heading">
+        <h2>Brush Settings</h2>
+        <p>モザイクの質感を調整</p>
+      </div>
+
+      <div class="tool-card">
+<button id="eraserButton" type="button">
+  消しゴム
+</button>
+        <div class="tool-title">
+          <span>ブラシサイズ</span>
+          <span class="value" id="brushValue">55 px</span>
+        </div>
+        <input
+          type="range"
+          id="brushSize"
+          min="15"
+          max="150"
+          value="55"
+        >
+
+        <div class="range-labels">
+          <span>小さい</span>
+          <span>大きい</span>
+        </div>
+
+        <div class="tool-title">
+          <span>ぼかし強度</span>
+          <span class="value" id="blurValue">80</span>
+        </div>
+        <input
+          type="range"
+          id="blurStrength"
+          min="5"
+          max="100"
+          value="80"
+        >
+
+        <div class="range-labels">
+          <span>弱い</span>
+          <span>強い</span>
+        </div>
+
+        <div class="tool-title">
+          <span>輪郭の不規則さ</span>
+          <span class="value" id="irregularValue">70</span>
+        </div>
+        <input
+          type="range"
+          id="irregularity"
+          min="0"
+          max="100"
+          value="70"
+        >
+
+        <div class="range-labels">
+          <span>滑らか</span>
+          <span>不規則</span>
+        </div>
+
+      </div>
+
+      <div class="action-buttons">
+        <button id="undoButton" class="secondary-button">
+          ↶ 元に戻す
+        </button>
+
+        <button id="saveButton" class="primary-button">
+          ↓ 画像を保存
+        </button>
+      </div>
+
+      <div class="instruction">
+        <span>✦</span>
+        <p>写真の上をマウスや指でなぞると、モザイクが適用されます。</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>MY MOSAIC STUDIO · MADE FOR YOUR CREATIVITY</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
