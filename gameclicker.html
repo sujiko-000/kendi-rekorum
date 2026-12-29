@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>戦線補給クリッカー（仮）</title>
+  <style>
+    body {
+      background-color: #0b0f0c;
+      color: #66ff99;
+      font-family: "Courier New", monospace;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .panel {
+      max-width: 520px;
+      margin: 0 auto;
+      border: 2px solid #2e8b57;
+      background-color: #0f1611;
+      padding: 20px;
+      box-shadow: 0 0 18px rgba(102, 255, 153, 0.15);
+    }
+    h1 {
+      font-size: 20px;
+      letter-spacing: 2px;
+      margin-top: 0;
+      border-bottom: 1px dashed #2e8b57;
+      padding-bottom: 10px;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 15px 0;
+      font-size: 16px;
+    }
+    .market {
+      background-color: #080b09;
+      border: 1px solid #2e8b57;
+      padding: 12px;
+      margin: 15px 0;
+    }
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .up { color: #66ff99; }
+    .down { color: #ff6666; }
+    button {
+      background-color: #132619;
+      color: #66ff99;
+      border: 1px solid #66ff99;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background-color: #1f3d28;
+    }
+    #log {
+      margin-top: 15px;
+      height: 90px;
+      overflow-y: auto;
+      text-align: left;
+      font-size: 13px;
+      border-top: 1px dashed #2e8b57;
+      padding-top: 8px;
+      color: #a3d9b1;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>// 戦線補給クリッカー //</h1>
+
+    <div class="stats">
+      <div>資金: <span id="money">0</span></div>
+      <div>物資: <span id="stock">0</span></div>
+    </div>
+
+    <button id="workBtn">司令部クリック（資金 +10）</button>
+
+    <div class="market">
+      <div>物資の現在価格（3秒ごとに変動）</div>
+      <div id="price" class="price">50</div>
+      <div style="margin-top: 10px;">
+        <button id="buyBtn">1個 買う</button>
+        <button id="sellBtn">1個 売る</button>
+      </div>
+    </div>
+
+    <div id="log"></div>
+  </div>
+
+  <script>
+    let money = 0;
+    let stock = 0;
+    let price = 50;
+
+    const moneyEl = document.getElementById('money');
+    const stockEl = document.getElementById('stock');
+    const priceEl = document.getElementById('price');
+    const logEl = document.getElementById('log');
+
+    function addLog(text) {
+      const line = document.createElement('div');
+      line.textContent = '> ' + text;
+      logEl.prepend(line);
+    }
+
+    function updateDisplay() {
+      moneyEl.textContent = money;
+      stockEl.textContent = stock;
+      priceEl.textContent = price;
+    }
+
+    // 資金を稼ぐ（クリッカー部分）
+    document.getElementById('workBtn').addEventListener('click', () => {
+      money += 10;
+      updateDisplay();
+    });
+
+    // 物資を買う
+    document.getElementById('buyBtn').addEventListener('click', () => {
+      if (money >= price) {
+        money -= price;
+        stock += 1;
+        addLog('物資を ' + price + ' で購入しました。');
+        updateDisplay();
+      } else {
+        addLog('資金が足りません。');
+      }
+    });
+
+    // 物資を売る
+    document.getElementById('sellBtn').addEventListener('click', () => {
+      if (stock > 0) {
+        money += price;
+        stock -= 1;
+        addLog('物資を ' + price + ' で売却しました。');
+        updateDisplay();
+      } else {
+        addLog('売れる物資がありません。');
+      }
+    });
+
+    // 価格をランダムに変動させる（投資部分）
+    setInterval(() => {
+      const oldPrice = price;
+      const change = Math.floor(Math.random() * 21) - 10; // -10 〜 +10
+      price = Math.max(10, Math.min(150, price + change));
+
+      priceEl.classList.remove('up', 'down');
+      if (price > oldPrice) {
+        priceEl.classList.add('up');
+        addLog('相場が上昇: ' + price);
+      } else if (price < oldPrice) {
+        priceEl.classList.add('down');
+        addLog('相場が下落: ' + price);
+      }
+      updateDisplay();
+    }, 3000);
+
+    addLog('通信接続完了。任務を開始してください。');
+  </script>
+</body>
+</html>
