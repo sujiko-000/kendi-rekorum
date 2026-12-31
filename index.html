@@ -1,1215 +1,1043 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kendi rekorum</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap');
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTFOLIO - NANA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
 
-:root {
-  --bg:#111113;
-  --surface:#161619;
-  --panel:#1b1b1f;
-  --panel2:#232328;
-  --line:rgba(255,255,255,.16);
-  --line-strong:rgba(255,255,255,.34);
-  --text:#f5f5f5;
-  --muted:#a1a1a6;
-  --white:#ffffff;
-  --black:#111113;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Shippori Mincho','Cormorant Garamond','Yu Mincho','Hiragino Mincho ProN',serif;
-  -webkit-font-smoothing:antialiased;
-  position:relative;
-  min-height:100vh;
-}
-/* 画面全体に重ねる微細なフィルムノイズ */
-body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:100;
-  opacity:0.065;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-}
-button,input,textarea,select { font:inherit; }
-button { cursor:pointer; }
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
-  outline:1px solid var(--white);
-  outline-offset:2px;
-}
+        body {
+            margin: 0;
+            background: 
+                radial-gradient(black 3px, transparent 4px),
+                radial-gradient(black 3px, transparent 4px),
+                linear-gradient(#fff 4px, transparent 0),
+                linear-gradient(45deg, transparent 74px, transparent 75px, #a4a4a4 75px, #a4a4a4 76px, transparent 77px, transparent 109px),
+                linear-gradient(-45deg, transparent 75px, transparent 76px, #a4a4a4 76px, #a4a4a4 77px, transparent 78px, transparent 109px),
+                #fff;
+            background-size: 109px 109px, 109px 109px, 100% 6px, 109px 109px, 109px 109px;
+            background-position: 54px 55px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+            color: #1e293b;
+        }
 
-/* トップバー */
-.topbar {
-  height:64px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 5%;
-  position:sticky;
-  top:0;
-  background:rgba(17,17,19,.88);
-  backdrop-filter:blur(12px);
-  z-index:10;
-}
-.logo {
-  font-family:'Cormorant Garamond','Shippori Mincho',serif;
-  font-size:18px;
-  font-weight:600;
-  letter-spacing:4px;
-  color:var(--text);
-  cursor:pointer;
-}
-.logo span { color:var(--muted); font-weight:400; }
-.topbar-note {
-  font-size:10px;
-  letter-spacing:3.5px;
-  color:var(--muted);
-}
+        /* スクロールすると出てくる固定ミニナビ */
+        .sticky-nav {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 2px solid #1e293b;
+            border-radius: 999px;
+            box-shadow: 0 8px 20px rgba(30, 41, 59, 0.16);
+            transform: translate(-50%, -24px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
 
-main { max-width:1200px; margin:auto; padding:48px 5% 80px; }
+        .sticky-nav.is-visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+            pointer-events: auto;
+        }
 
-/* ページ見出し（細い上下線で引き締め） */
-.page-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  gap:24px;
-  padding-bottom:26px;
-  border-bottom:1px solid var(--line);
-  margin-bottom:26px;
-}
-.eyebrow {
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:3.5px;
-  margin-bottom:10px;
-}
-h1 {
-  font-family:'Cormorant Garamond','Shippori Mincho',serif;
-  font-size:36px;
-  margin:0;
-  font-weight:500;
-  letter-spacing:2px;
-  color:var(--white);
-}
+        .sticky-nav a {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-family: "Playfair Display", serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #1e293b;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
 
-/* ボタン類（白と黒の反転・細枠のみ） */
-.primary-btn {
-  background:var(--white);
-  color:var(--black);
-  border:1px solid var(--white);
-  padding:11px 22px;
-  border-radius:1px;
-  font-weight:600;
-  font-size:12px;
-  letter-spacing:1.5px;
-  text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  transition:.2s;
-}
-.primary-btn:hover {
-  background:transparent;
-  color:var(--white);
-}
+        .sticky-nav a:hover {
+            background: rgba(200, 141, 159, 0.2);
+        }
 
-.secondary-btn {
-  border:1px solid var(--line-strong);
-  background:transparent;
-  color:var(--text);
-  padding:10px 16px;
-  border-radius:1px;
-  font-size:12px;
-  letter-spacing:1px;
-  transition:.2s;
-}
-.secondary-btn:hover {
-  background:var(--panel2);
-  border-color:var(--white);
-  color:var(--white);
-}
+        .sticky-nav a.is-active {
+            background: #1e293b;
+            color: #fff;
+        }
 
-.danger-btn {
-  background:transparent;
-  color:var(--muted);
-  border:1px dashed var(--line-strong);
-  padding:10px 16px;
-  border-radius:1px;
-  font-size:12px;
-  letter-spacing:1px;
-  transition:.2s;
-}
-.danger-btn:hover {
-  color:var(--white);
-  border:1px solid var(--white);
-  background:rgba(255,255,255,.06);
-}
-.small-btn { padding:6px 11px; font-size:11px; }
+        .hero-box {
+            position: relative;
+            width: 100%;
+            height: 100svh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: transparent;
+        }
 
-/* 検索窓＋カテゴリ絞り込みボタン */
-.search-row {
-  margin-bottom:34px;
-  padding-bottom:22px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  flex-wrap:wrap;
-}
-.search {
-  width:100%;
-  max-width:300px;
-  background:var(--surface);
-  border:1px solid var(--line-strong);
-  color:var(--text);
-  padding:10px 14px;
-  border-radius:1px;
-  font-size:12px;
-  letter-spacing:.8px;
-}
-.search::placeholder { color:var(--muted); }
-.search:focus { border-color:var(--white); outline:none; }
+        /* 装飾：左上のぐるぐる回るレコード */
+        .vinyl-deco {
+            position: absolute;
+            z-index: 1;
+            top: -55px;
+            left: -55px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background:
+                repeating-radial-gradient(
+                    circle at center,
+                    #1e293b 0px,
+                    #1e293b 3px,
+                    #334155 4px,
+                    #1e293b 6px
+                );
+            border: 4px solid #0f172a;
+            box-shadow: 0 10px 25px rgba(30, 41, 59, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 10s linear infinite;
+            pointer-events: none;
+        }
 
-.filter-group {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.filter-btn {
-  background:transparent;
-  border:1px solid var(--line-strong);
-  color:var(--muted);
-  padding:8px 16px;
-  border-radius:1px;
-  font-size:11px;
-  font-weight:500;
-  letter-spacing:2px;
-  transition:.2s;
-}
-.filter-btn:hover {
-  color:var(--white);
-  border-color:var(--white);
-}
-.filter-btn.active {
-  background:var(--white);
-  border-color:var(--white);
-  color:var(--black);
-  font-weight:600;
-}
+        .vinyl-deco::before {
+            content: "NANA";
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: #c88d9f;
+            border: 3px solid #fff;
+            color: #fff;
+            font-family: "Playfair Display", serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 28px;
+            box-sizing: border-box;
+        }
 
-/* 作品グリッド＆二重細枠カード */
-.work-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(225px,1fr));
-  gap:24px;
-}
-.work-card {
-  height:320px;
-  border:1px solid var(--line-strong);
-  border-radius:1px;
-  overflow:hidden;
-  position:relative;
-  background:var(--panel);
-  cursor:pointer;
-  transition:.22s;
-}
-/* 内側の細い装飾枠 */
-.work-card::after {
-  content:"";
-  position:absolute;
-  inset:8px;
-  border:1px solid rgba(255,255,255,.24);
-  pointer-events:none;
-  z-index:2;
-  transition:.22s;
-}
-.work-card:hover {
-  transform:translateY(-4px);
-  border-color:var(--white);
-}
-.work-card:hover::after {
-  border-color:rgba(255,255,255,.62);
-}
-.work-card img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.work-card .no-image {
-  height:100%;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  color:var(--muted);
-  font-size:28px;
-  background:linear-gradient(160deg,#1f1f23,#121214);
-}
-.card-gradient {
-  position:absolute;
-  inset:30% 0 0;
-  background:linear-gradient(transparent,rgba(10,10,12,.92) 78%);
-  z-index:1;
-}
-.card-info {
-  position:absolute;
-  bottom:0;
-  left:0;
-  right:0;
-  padding:22px 20px;
-  z-index:3;
-}
-.card-info h3 {
-  margin:0 0 6px;
-  font-size:18px;
-  font-weight:600;
-  letter-spacing:1px;
-  color:var(--white);
-}
-.card-info p {
-  margin:0;
-  color:#d4d4d8;
-  font-size:11px;
-  line-height:1.6;
-  letter-spacing:.4px;
-}
-.card-menu {
-  position:absolute;
-  top:16px;
-  right:16px;
-  border:1px solid var(--line-strong);
-  background:rgba(17,17,19,.86);
-  color:var(--white);
-  border-radius:1px;
-  width:30px;
-  height:30px;
-  font-size:16px;
-  line-height:1;
-  z-index:4;
-}
-.card-menu:hover { border-color:var(--white); }
-.category-badge {
-  position:absolute;
-  top:16px;
-  left:16px;
-  z-index:3;
-  font-size:10px;
-  font-weight:500;
-  letter-spacing:2px;
-  padding:4px 10px;
-  border-radius:1px;
-  background:rgba(17,17,19,.88);
-  border:1px solid var(--line-strong);
-  color:var(--white);
-}
-.empty {
-  color:var(--muted);
-  border:1px dashed var(--line-strong);
-  padding:56px 20px;
-  text-align:center;
-  border-radius:1px;
-  font-size:13px;
-  letter-spacing:.8px;
-}
+        .vinyl-deco::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #1e293b;
+        }
 
-/* ====== 作品詳細（紹介画面） ====== */
-.back-btn {
-  background:none;
-  border:0;
-  border-bottom:1px solid transparent;
-  color:var(--muted);
-  padding:0 0 3px;
-  font-size:12px;
-  letter-spacing:1.5px;
-  margin-bottom:26px;
-}
-.back-btn:hover {
-  color:var(--white);
-  border-bottom-color:var(--white);
-}
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
 
-/* トップに目立つボタンエリア（URL文字なし・細枠） */
-.url-hero {
-  background:var(--panel);
-  border:1px solid var(--line-strong);
-  border-top:2px solid var(--white);
-  border-radius:1px;
-  padding:20px 24px;
-  margin-bottom:34px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:14px;
-  flex-wrap:wrap;
-}
-.url-hero .primary-btn {
-  padding:13px 30px;
-  font-size:12px;
-  letter-spacing:2px;
-  min-width:190px;
-}
-.url-hero .secondary-btn {
-  padding:13px 24px;
-  font-size:12px;
-  letter-spacing:2px;
-}
+        /* 1層目（奥）：PORTFOLIO */
+        .portfolio {
+            font-family: "Playfair Display", serif;
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            transform: translateY(-45%);
+            font-size: clamp(3.5rem, 13vw, 11rem);
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: #c88d9f;
+            line-height: 1;
+            user-select: none;
+            white-space: nowrap;
+            text-shadow: 0 4px 16px rgba(144, 106, 118, 0.35);
+        }
 
-/* 作品メイン情報 */
-.detail-layout {
-  display:grid;
-  grid-template-columns:280px 1fr;
-  gap:36px;
-  align-items:start;
-}
-.detail-cover-wrap {
-  border:1px solid var(--line-strong);
-  padding:8px;
-  background:var(--panel);
-  border-radius:1px;
-}
-.detail-cover {
-  width:100%;
-  aspect-ratio:3/4;
-  border-radius:1px;
-  object-fit:cover;
-  border:1px solid var(--line);
-  background:var(--panel2);
-  display:block;
-}
-.detail-cover.no-image {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--muted);
-  font-size:40px;
-  background:linear-gradient(160deg,#1f1f23,#121214);
-}
-.detail-meta {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:12px;
-}
-.tag {
-  font-size:10px;
-  font-weight:500;
-  letter-spacing:2px;
-  padding:4px 10px;
-  border-radius:1px;
-  border:1px solid var(--line-strong);
-  color:var(--white);
-  background:var(--panel);
-}
-.tag.fixed {
-  color:var(--muted);
-  border-color:var(--line);
-  background:transparent;
-}
-.detail-title {
-  font-family:'Shippori Mincho','Cormorant Garamond',serif;
-  font-size:32px;
-  font-weight:600;
-  letter-spacing:1.2px;
-  margin:0 0 12px;
-  line-height:1.35;
-  color:var(--white);
-}
-.detail-lead {
-  color:#d4d4d8;
-  font-size:13px;
-  margin:0 0 24px;
-  padding-bottom:20px;
-  border-bottom:1px solid var(--line);
-  line-height:1.8;
-  letter-spacing:.4px;
-}
+        /* 2層目（真ん中）：立ち絵 */
+        .tachie {
+            position: absolute;
+            z-index: 2;
+            bottom: 0;
+            height: 92%;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 20px rgba(30, 41, 59, 0.25));
+        }
 
-/* 自由ブロック表示エリア */
-.detail-content {
-  background:var(--panel);
-  border:1px solid var(--line-strong);
-  border-radius:1px;
-  padding:28px;
-  margin-bottom:22px;
-}
-.content-heading {
-  font-family:'Shippori Mincho','Cormorant Garamond',serif;
-  font-size:19px;
-  font-weight:600;
-  letter-spacing:1px;
-  color:var(--white);
-  margin:28px 0 14px;
-  padding-left:12px;
-  border-left:2px solid var(--white);
-  line-height:1.4;
-}
-.content-heading:first-child { margin-top:0; }
-.content-text {
-  font-size:14px;
-  line-height:2;
-  letter-spacing:.4px;
-  color:var(--text);
-  white-space:pre-wrap;
-  margin:0 0 16px;
-}
-.content-text:last-child { margin-bottom:0; }
-.content-figure {
-  margin:22px 0;
-  padding:8px;
-  border:1px solid var(--line);
-  background:var(--surface);
-  border-radius:1px;
-}
-.content-figure:first-child { margin-top:0; }
-.content-figure img {
-  width:100%;
-  max-height:560px;
-  object-fit:contain;
-  border-radius:1px;
-  background:#111113;
-  display:block;
-}
-.content-figure figcaption {
-  font-size:11px;
-  letter-spacing:1px;
-  color:var(--muted);
-  margin-top:10px;
-  text-align:center;
-}
-.content-empty {
-  color:var(--muted);
-  font-size:13px;
-  margin:0;
-}
-.detail-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-.fixed-note {
-  font-size:12px;
-  color:var(--muted);
-  margin:0;
-}
-.fixed-note code {
-  color:var(--white);
-  border:1px solid var(--line);
-  padding:2px 6px;
-  border-radius:1px;
-}
+        /* 3層目（手前）：NANA */
+        .titlename {
+            font-family: "Playfair Display", serif;
+            position: absolute;
+            z-index: 3;
+            margin: 0;
+            top: 50%;
+            transform: translateY(-10%);
+            font-size: clamp(4.5rem, 15vw, 12rem);
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.25);
+            -webkit-text-stroke: 2.5px #1e293b;
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+            pointer-events: none;
+        }
 
-/* モーダル・フォーム */
-.modal-bg {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.8);
-  backdrop-filter:blur(4px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  z-index:20;
-}
-.modal {
-  background:var(--panel);
-  border:1px solid var(--line-strong);
-  border-top:2px solid var(--white);
-  border-radius:1px;
-  padding:26px;
-  width:100%;
-  max-width:600px;
-  max-height:90vh;
-  overflow-y:auto;
-}
-.modal h2 {
-  font-size:18px;
-  font-weight:600;
-  letter-spacing:1px;
-  margin:0 0 22px;
-  padding-bottom:12px;
-  border-bottom:1px solid var(--line);
-  color:var(--white);
-}
-.form-group { margin-bottom:17px; }
-.form-group label {
-  display:block;
-  font-size:11px;
-  letter-spacing:.8px;
-  color:#d4d4d8;
-  margin-bottom:7px;
-}
-.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.form-group input,.form-group textarea,.form-group select {
-  width:100%;
-  background:var(--surface);
-  border:1px solid var(--line-strong);
-  color:var(--white);
-  padding:10px 12px;
-  border-radius:1px;
-  font-size:12px;
-}
-.form-group textarea { min-height:96px; resize:vertical; line-height:1.7; }
-.preview-image {
-  width:100%;
-  max-height:220px;
-  object-fit:contain;
-  border-radius:1px;
-  margin-top:10px;
-  display:none;
-  background:var(--surface);
-  border:1px solid var(--line);
-}
-.modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
-.menu-actions { display:flex; flex-direction:column; gap:10px; }
+        /* 左下：画像メイン＋右下にピル型ボタンの original character カード */
+        .oc-card {
+            position: absolute;
+            z-index: 4;
+            left: 32px;
+            bottom: 36px;
+            display: block;
+            width: 190px;
+            text-decoration: none;
+            transition: transform 0.25s ease;
+            cursor: pointer;
+        }
 
-/* ブロックエディタ */
-.block-toolbar {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:10px;
-}
-.block-list {
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  margin-bottom:10px;
-}
-.block-item {
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:1px;
-  padding:12px;
-}
-.block-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:8px;
-  gap:8px;
-}
-.block-type-label {
-  font-size:11px;
-  font-weight:600;
-  letter-spacing:1.5px;
-  color:var(--white);
-}
-.block-controls {
-  display:flex;
-  gap:4px;
-}
-.icon-btn {
-  background:var(--panel2);
-  border:1px solid var(--line);
-  color:var(--white);
-  border-radius:1px;
-  padding:3px 8px;
-  font-size:11px;
-}
-.icon-btn:hover { border-color:var(--white); }
-.icon-btn.del:hover { background:rgba(255,255,255,.12); border-color:var(--white); }
+        .oc-card:hover {
+            transform: translateY(-4px);
+        }
 
-@media(max-width:768px) {
-  .detail-layout { grid-template-columns:1fr; }
-  .detail-cover-wrap { max-width:260px; margin:auto; }
-  .detail-title { font-size:26px; }
-}
-@media(max-width:600px) {
-  main { padding:30px 5% 60px; }
-  .page-heading { align-items:flex-start; flex-direction:column; }
-  h1 { font-size:30px; }
-  .search { max-width:none; }
-  .work-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-  .work-card { height:255px; }
-  .work-card::after { inset:6px; }
-  .card-info { padding:14px 12px; }
-  .card-info h3 { font-size:15px; }
-  .url-hero { padding:16px; }
-  .url-hero .primary-btn,
-  .url-hero .secondary-btn { flex:1; min-width:0; }
-  .modal { padding:18px; }
-  .form-row { grid-template-columns:1fr; }
-}
-</style>
+        .oc-img-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 16px;
+            border: 2px solid #475569;
+            overflow: hidden;
+            background: #f1e4e8;
+            box-shadow: 0 6px 16px rgba(30, 41, 59, 0.16);
+        }
+
+        .oc-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .oc-card:hover .oc-thumb {
+            transform: scale(1.04);
+        }
+
+        .oc-badge {
+            position: absolute;
+            right: -18px;
+            bottom: -12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            background: #fff;
+            border: 2px solid #475569;
+            border-radius: 999px;
+            font-family: "Playfair Display", serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #1e293b;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(30, 41, 59, 0.14);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .oc-card:hover .oc-badge {
+            background: #1e293b;
+            color: #fff;
+            border-color: #1e293b;
+        }
+
+        /* 右下のナビゲーションボタン群 */
+        .nav-links {
+            position: absolute;
+            z-index: 4;
+            right: 28px;
+            bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-family: "Playfair Display", serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #1e293b;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.88);
+            border: 2px solid #1e293b;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.15);
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateX(-4px);
+            background: #1e293b;
+            color: #fff;
+        }
+
+        /* スクロールするとふわっと出るアニメーション */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-inview {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* セクション共通スタイル */
+        .section-divider {
+            border: none;
+            border-top: 2px dashed rgba(30, 41, 59, 0.25);
+            margin: 0 auto;
+            max-width: 1100px;
+        }
+
+        .showcase-section {
+            max-width: 1100px;
+            margin: 64px auto;
+            padding: 32px 0 36px;
+            scroll-margin-top: 76px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 2px solid #1e293b;
+            border-radius: 20px;
+            box-shadow: 0 10px 28px rgba(30, 41, 59, 0.14);
+            overflow: hidden;
+        }
+
+        .showcase-section h2 {
+            margin: 0 0 24px 32px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: #1e293b;
+            border-bottom: 3px solid #c88d9f;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        /* 自動横スクロールの枠 */
+        .marquee-viewport {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: scroll-x 28s linear infinite;
+        }
+
+        .marquee-viewport:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-group {
+            display: flex;
+            gap: 28px;
+            padding-right: 28px;
+        }
+
+        @keyframes scroll-x {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 縦長カード＋下タイトル */
+        .work-card {
+            width: 240px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-decoration: none;
+            color: #1e293b;
+            cursor: pointer;
+        }
+
+        .work-card-img-wrap {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 18px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #cceeff 0%, #eef9ff 62%, #a8d66f 62%, #7ca814 78%);
+            box-shadow: 0 6px 16px rgba(30, 41, 59, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .work-card:hover .work-card-img-wrap {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(30, 41, 59, 0.22);
+        }
+
+        .work-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .work-card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #1e293b;
+            padding-left: 2px;
+        }
+
+        /* note風 詳細モーダル */
+        .detail-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+        }
+
+        .detail-modal.is-open {
+            display: flex;
+        }
+
+        .detail-modal-box {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #fff;
+            border: 2px solid #1e293b;
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+            box-sizing: border-box;
+        }
+
+        .detail-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid #1e293b;
+            background: #fff;
+            color: #1e293b;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .detail-close:hover {
+            background: #1e293b;
+            color: #fff;
+        }
+
+        .detail-category {
+            display: inline-block;
+            margin: 0 0 10px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #f8eff2;
+            border: 1.5px solid #c88d9f;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #a66277;
+        }
+
+        .detail-title {
+            margin: 0 0 8px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+            font-weight: 900;
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        .detail-lead {
+            margin: 0 0 20px;
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .detail-url-hero {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+        }
+
+        .detail-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 22px;
+            border-radius: 999px;
+            background: #c88d9f;
+            color: #fff;
+            border: 2px solid #1e293b;
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(30, 41, 59, 0.14);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .detail-action-btn:hover {
+            transform: translateY(-2px);
+            background: #1e293b;
+        }
+
+        .detail-copy-btn {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: #fff;
+            color: #1e293b;
+            border: 2px solid #1e293b;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .detail-copy-btn:hover {
+            background: #1e293b;
+            color: #fff;
+        }
+
+        .detail-cover {
+            width: 100%;
+            max-height: 380px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1.5px solid #cbd5e1;
+            margin-bottom: 24px;
+            background: #f1f5f9;
+            display: block;
+        }
+
+        /* note風の自由ブロック表示（heading / text / image） */
+        .detail-article {
+            border-top: 2px dashed #e2e8f0;
+            padding-top: 22px;
+        }
+
+        .content-heading {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 26px 0 12px;
+            padding-left: 12px;
+            border-left: 4px solid #c88d9f;
+            line-height: 1.4;
+        }
+
+        .content-heading:first-child {
+            margin-top: 0;
+        }
+
+        .content-text {
+            margin: 0 0 16px;
+            font-size: 0.98rem;
+            line-height: 1.95;
+            color: #334155;
+            white-space: pre-wrap;
+        }
+
+        .content-figure {
+            margin: 22px 0;
+            padding: 10px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            background: #f8fafc;
+        }
+
+        .content-figure img {
+            width: 100%;
+            max-height: 460px;
+            object-fit: contain;
+            border-radius: 10px;
+            display: block;
+            background: #fff;
+        }
+
+        .content-figure figcaption {
+            margin-top: 8px;
+            font-size: 0.82rem;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .site-footer {
+            margin-top: 80px;
+            padding: 28px 16px;
+            text-align: center;
+            font-family: "Playfair Display", serif;
+            font-size: 0.9rem;
+            color: #1e293b;
+            background: rgba(255, 255, 255, 0.9);
+            border-top: 2px solid #1e293b;
+        }
+
+        @media (max-width: 600px) {
+            .sticky-nav {
+                top: 10px;
+                gap: 2px;
+                padding: 4px 6px;
+                max-width: calc(100vw - 20px);
+                overflow-x: auto;
+            }
+
+            .sticky-nav a {
+                padding: 5px 9px;
+                font-size: 0.72rem;
+            }
+
+            .vinyl-deco {
+                top: -45px;
+                left: -45px;
+                width: 150px;
+                height: 150px;
+            }
+
+            .vinyl-deco::before {
+                width: 54px;
+                height: 54px;
+                font-size: 0.55rem;
+                padding-top: 20px;
+            }
+
+            .oc-card {
+                left: 16px;
+                bottom: 24px;
+                width: 130px;
+            }
+
+            .oc-badge {
+                right: -12px;
+                bottom: -10px;
+                padding: 5px 12px;
+                font-size: 0.75rem;
+            }
+
+            .nav-links {
+                right: 14px;
+                bottom: 14px;
+                gap: 8px;
+            }
+
+            .nav-btn {
+                padding: 6px 14px;
+                font-size: 0.9rem;
+            }
+
+            .showcase-section {
+                margin: 36px 14px;
+                padding: 24px 0 28px;
+            }
+
+            .showcase-section h2 {
+                margin-left: 20px;
+                margin-bottom: 18px;
+            }
+
+            .work-card {
+                width: 175px;
+            }
+
+            .detail-modal-box {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
-
 <body>
-<header class="topbar">
-  <div class="logo" onclick="showHome()">Kendi<span>rekorum</span></div>
-  <div class="topbar-note">ARCHIVE</div>
-</header>
+    <!-- 現在のセクションがわかる固定ミニナビ -->
+    <nav class="sticky-nav" id="stickyNav" aria-label="セクション移動">
+        <a href="#top">TOP</a>
+        <a href="#favorite" data-section="favorite">FAVORITE</a>
+        <a href="#website" data-section="website">WEBSITE</a>
+        <a href="#game" data-section="game">GAME</a>
+        <a href="#illustration" data-section="illustration">ILLUSTRATION</a>
+    </nav>
 
-<main id="app"></main>
-<div id="modal-root"></div>
+    <div class="hero-box" id="top">
+        <!-- 左上の回転レコード -->
+        <div class="vinyl-deco" aria-hidden="true"></div>
 
-<script>
-const STORAGE_KEY = "private_device_data";
-const CATEGORIES = ["すべて", "サイト", "ゲーム", "小説", "その他"];
+        <!-- サンドイッチ構造 -->
+        <p class="portfolio" aria-hidden="true">PORTFOLIO</p>
+        <img src="tachie.png" alt="NANAの立ち絵" class="tachie">
+        <h1 class="titlename">NANA</h1>
 
-/* =========================================================
-   ★ 消したくない作品は、この中に直接書いてください！
-   ・id: 他の作品とかぶらない短い英数字（例: "fixed-1", "fixed-2"）
-   ・category: "サイト" / "ゲーム" / "小説" / "その他"
-   ・url: 公開URL（https://...）または 同じフォルダのHTMLファイル名（sosakunote.html）
-   ・image: 表紙画像のファイル名やURL（なければ ""）
-   ・name: 作品名
-   ・description: カードに表示するひとこと説明
-   ・blocks: 紹介画面の中身（heading / text / image を自由に並べる）
-   ========================================================= */
-const FIXED_WORKS = [
-  {
-    id: "fixed-1",
-    category: "サイト",
-    url: "sosakunote.html",
-    image: "01_sosakunote.png",
-    name: "創作ノート",
-    description: "小説などの設定をまとめるためのサイトです。",
-    blocks: [
-      { type: "heading", text: "作品について" },
-      { type: "text", text: "作品ごとの設定やキャラプロフィールをまとめて管理できるサイトです。\n創作のメモがあちこちに散らばりがちな方にもおすすめです。" },
-      { type: "heading", text: "こだわりポイント" },
-      { type: "text", text: "画面はシンプルで優しい雰囲気にして、直感的に操作しやすいUIにこだわりました。" },
-      { type: "image", image: "01_sosakunote.png", caption: "創作ノートの画面" }
-    ]
-  },
-  {
-    id: "fixed-2",
-    category: "サイト",
-    url: "snssimulator.html",
-    image: "02_snssimulator.png",
-    name: "SNSシュミレーター",
-    description: "XやInstagram、LINEなどの画面をシュミレーションできるサイトです。",
-    blocks: [
-      { type: "heading", text: "作品について" },
-      { type: "text", text: "SNSの画面をシュミレーションし、画像保存ができるサイトです。\n・Xのプロフィール画面\n・XのDM画面\n・Instagramの投稿画面\n・LINEのチャット画面" },
-      { type: "heading", text: "こだわりポイント" },
-      { type: "text", text: "シンプルでわかりやすいUIにしました。\n画面の再現性にこだわりました。" },
-      { type: "image", image: "02_snssimulator.png", caption: "SNSシュミレーターの画面" }
-    ]
-  },
-  {
-    id: "fixed-3",
-    category: "サイト",
-    url: "mozasikuのコピー/mozaiku.html",
-    image: "03_mozaiku.png",
-    name: "モザイクスタジオ",
-    description: "画像にモザイクをかけられるサイトです。",
-    blocks: [
-      { type: "heading", text: "作品について" },
-      { type: "text", text: "画像をアップロードし、モザイクができるサイトです。\nブラシサイズを変えられたり使いやすい様にしました。" },
-      { type: "heading", text: "こだわりポイント" },
-      { type: "text", text: "元に戻るボタンで一個手前の状態に戻せる様にしました。\nモザイクの質感にこだわりました。" },
-      { type: "image", image: "03_mozaiku.png", caption: "モザイクの画面" }
-    ]
-  },
-  {
-    id: "fixed-4",
-    category: "ゲーム",
-    url: "mozasikuのコピー/mozaiku.html",
-    image: "04_utakata.png",
-    name: "泡沫の契約",
-    description: "ノベルゲーム「泡沫の契約」です。",
-    blocks: [
-      { type: "heading", text: "作品について" },
-      { type: "text", text: "初めて製作したノベルゲーム「泡沫の契約」です。\n裏世界に囚われた妹を取り戻すため、怪しいお兄さんと契約し裏世界を冒険するお話です。" },
-      { type: "heading", text: "あらすじ" },
-      { type: "text", text: "行方不明になった妹が向かった先はこの世界とは違う「裏世界」だった。\n妹を取り戻すため、私は願いを叶えるという一人の商人と契約を交わした。\n美しくも不思議な人魚の国で、妹の行方を追うことになる。\nそこで出会ったのは、どこか秘密めいた商人と、優しく人懐こい人魚の王子。\nやがて明らかになる妹の秘密。そして、妹を取り戻すために突きつけられる選択。\n誰かを救うために、誰かを犠牲にしなければならないとしたら———\n全てを知った時、私は何を選ぶのか。" },
-      { type: "image", image: "04_utakata.png", caption: "泡沫の契約の画面" }
-    ]
-  }
-  // 作品を増やすときは、上の } の後にカンマ , をつけて { ... } を追加します
-];
+        <!-- 左下：クリックで直接紹介モーダルが開く original character カード -->
+        <a href="#detail" class="oc-card" onclick="openWork('oc-nana'); return false;">
+            <div class="oc-img-box">
+                <img src="kariimg.png" alt="Original Character" class="oc-thumb">
+            </div>
+            <span class="oc-badge">original character →</span>
+        </a>
 
-let selectedCategory = "すべて";
-let pendingCategory = "サイト";
-let pendingBlocks = [];
-let localWorks = [];
-let currentWorkId = null;
-let pendingWorkImage = "";
-
-try {
-  localWorks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-} catch(e) {
-  localWorks = [];
-}
-
-function getAllWorks() {
-  const fixed = FIXED_WORKS.map(w => ({ ...w, isFixed: true }));
-  const local = localWorks.map(w => ({ ...w, isFixed: false }));
-  return [...fixed, ...local];
-}
-
-function save() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(localWorks));
-  } catch(e) {
-    alert("保存容量がいっぱいになった可能性があります。画像を小さくして再度お試しください。");
-  }
-}
-
-function uid() {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-}
-
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function safeUrl(url) {
-  const trimmed = String(url || "").trim();
-  if (!trimmed) return "";
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  if (!/^[a-z]+:/i.test(trimmed) && /\.html?(?:[?#].*)?$/i.test(trimmed)) return trimmed;
-  return "";
-}
-
-function getWork(id = currentWorkId) {
-  return getAllWorks().find(c => c.id === id);
-}
-
-function readImage(file, callback) {
-  if (!file) return;
-  if (!file.type.startsWith("image/")) return alert("画像ファイルを選択してください。");
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const max = 900;
-      const ratio = Math.min(1, max / Math.max(img.width, img.height));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(img.width * ratio);
-      canvas.height = Math.round(img.height * ratio);
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      callback(canvas.toDataURL("image/jpeg", 0.8));
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-function copyUrl(url) {
-  if (!url) return;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(() => {
-      alert("コピーしました。");
-    }).catch(() => {
-      prompt("これをコピーしてください:", url);
-    });
-  } else {
-    prompt("これをコピーしてください:", url);
-  }
-}
-
-/* ====== ホーム画面（作品一覧） ====== */
-function showHome() {
-  currentWorkId = null;
-  document.getElementById("app").innerHTML = `
-    <div class="page-heading">
-      <div>
-        <div class="eyebrow">✦ NANA'S COLLECTION OF WORKS ✦</div>
-        <h1>MY COLLECTION</h1>
-      </div>
-      <button class="primary-btn" onclick="workModal()">＋ 作品を追加</button>
+        <!-- 右下：カテゴリーボタン -->
+        <nav class="nav-links" aria-label="作品カテゴリー">
+            <a href="#website" class="nav-btn">→website</a>
+            <a href="#game" class="nav-btn">→game</a>
+            <a href="#illustration" class="nav-btn">→illustration</a>
+        </nav>
     </div>
-    <div class="search-row">
-      <input class="search" id="search" placeholder="作品を検索..." oninput="renderWorks()">
-      <div class="filter-group" id="filter-group">
-        ${CATEGORIES.map(cat => `
-          <button type="button" class="filter-btn ${selectedCategory === cat ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>
-        `).join("")}
-      </div>
+
+    <hr class="section-divider">
+
+    <!-- FAVORITE -->
+    <section id="favorite" class="showcase-section reveal">
+        <h2>FAVORITE</h2>
+        <div class="marquee-viewport">
+            <div class="marquee-track" id="track-favorite"></div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- WEBSITE -->
+    <section id="website" class="showcase-section reveal">
+        <h2>WEBSITE</h2>
+        <div class="marquee-viewport">
+            <div class="marquee-track" id="track-website"></div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- GAME -->
+    <section id="game" class="showcase-section reveal">
+        <h2>GAME</h2>
+        <div class="marquee-viewport">
+            <div class="marquee-track" id="track-game"></div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ILLUSTRATION -->
+    <section id="illustration" class="showcase-section reveal">
+        <h2>ILLUSTRATION</h2>
+        <div class="marquee-viewport">
+            <div class="marquee-track" id="track-illustration"></div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        © NANA PORTFOLIO
+    </footer>
+
+    <!-- note風 詳細モーダル -->
+    <div id="detailModal" class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="detail-modal-box" id="modalContent"></div>
     </div>
-    <div class="work-grid" id="work-grid"></div>
-  `;
-  renderWorks();
-}
 
-function setCategory(cat) {
-  selectedCategory = cat;
-  document.querySelectorAll(".filter-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.textContent === cat);
-  });
-  renderWorks();
-}
+    <script>
+        /* =========================================================
+           ★ 作品データ（前のポートフォリオのデータをそのまま引き継ぎ）
+           blocks に heading / text / image を並べるだけでnote風の詳細記事になります
+           ========================================================= */
+        const WORKS = [
+            {
+                id: "oc-nana",
+                category: "original-character",
+                categoryLabel: "Original Character",
+                url: "",
+                image: "kariimg.png",
+                name: "NANA",
+                description: "オリジナルキャラクターのプロフィールやデザイン設定。",
+                blocks: [
+                    { type: "heading", text: "キャラクターについて" },
+                    { type: "text", text: "オリジナルキャラクター「NANA」の紹介ページです。\n性格や好きなもの、デザインのこだわりなどをここに自由に追加できます。" },
+                    { type: "image", image: "kariimg.png", caption: "NANA" }
+                ]
+            },
+            {
+                id: "fixed-1",
+                category: "website",
+                categoryLabel: "サイト",
+                url: "sosakunote.html",
+                btnLabel: "サイトを見る ↗",
+                image: "01_sosakunote.png",
+                name: "創作ノート",
+                description: "小説などの設定をまとめるためのサイトです。",
+                blocks: [
+                    { type: "heading", text: "作品について" },
+                    { type: "text", text: "作品ごとの設定やキャラプロフィールをまとめて管理できるサイトです。\n創作のメモがあちこちに散らばりがちな方にもおすすめです。" },
+                    { type: "heading", text: "こだわりポイント" },
+                    { type: "text", text: "画面はシンプルで優しい雰囲気にして、直感的に操作しやすいUIにこだわりました。" },
+                    { type: "image", image: "01_sosakunote.png", caption: "創作ノートの画面" }
+                ]
+            },
+            {
+                id: "fixed-2",
+                category: "website",
+                categoryLabel: "サイト",
+                url: "snssimulator.html",
+                btnLabel: "サイトを見る ↗",
+                image: "02_snssimulator.png",
+                name: "SNSシュミレーター",
+                description: "XやInstagram、LINEなどの画面をシュミレーションできるサイトです。",
+                blocks: [
+                    { type: "heading", text: "作品について" },
+                    { type: "text", text: "SNSの画面をシュミレーションし、画像保存ができるサイトです。\n・Xのプロフィール画面\n・XのDM画面\n・Instagramの投稿画面\n・LINEのチャット画面" },
+                    { type: "heading", text: "こだわりポイント" },
+                    { type: "text", text: "シンプルでわかりやすいUIにしました。\n画面の再現性にこだわりました。" },
+                    { type: "image", image: "02_snssimulator.png", caption: "SNSシュミレーターの画面" }
+                ]
+            },
+            {
+                id: "fixed-3",
+                category: "website",
+                categoryLabel: "サイト",
+                url: "mozasikuのコピー/mozaiku.html",
+                btnLabel: "サイトを見る ↗",
+                image: "03_mozaiku.png",
+                name: "モザイクスタジオ",
+                description: "画像にモザイクをかけられるサイトです。",
+                blocks: [
+                    { type: "heading", text: "作品について" },
+                    { type: "text", text: "画像をアップロードし、モザイクができるサイトです。\nブラシサイズを変えられたり使いやすい様にしました。" },
+                    { type: "heading", text: "こだわりポイント" },
+                    { type: "text", text: "元に戻るボタンで一個手前の状態に戻せる様にしました。\nモザイクの質感にこだわりました。" },
+                    { type: "image", image: "03_mozaiku.png", caption: "モザイクの画面" }
+                ]
+            },
+            {
+                id: "fixed-4",
+                category: "game",
+                categoryLabel: "ゲーム",
+                url: "mozasikuのコピー/mozaiku.html",
+                btnLabel: "遊んでみる ↗",
+                image: "04_utakata.png",
+                name: "泡沫の契約",
+                description: "ノベルゲーム「泡沫の契約」です。",
+                blocks: [
+                    { type: "heading", text: "作品について" },
+                    { type: "text", text: "初めて製作したノベルゲーム「泡沫の契約」です。\n裏世界に囚われた妹を取り戻すため、怪しいお兄さんと契約し裏世界を冒険するお話です。" },
+                    { type: "heading", text: "あらすじ" },
+                    { type: "text", text: "行方不明になった妹が向かった先はこの世界とは違う「裏世界」だった。\n妹を取り戻すため、私は願いを叶えるという一人の商人と契約を交わした。\n美しくも不思議な人魚の国で、妹の行方を追うことになる。\nそこで出会ったのは、どこか秘密めいた商人と、優しく人懐こい人魚の王子。\nやがて明らかになる妹の秘密。そして、妹を取り戻すために突きつけられる選択。\n誰かを救うために、誰かを犠牲にしなければならないとしたら———\n全てを知った時、私は何を選ぶのか。" },
+                    { type: "image", image: "04_utakata.png", caption: "泡沫の契約の画面" }
+                ]
+            },
+            {
+                id: "fav-1",
+                category: "favorite",
+                categoryLabel: "Favorite",
+                url: "",
+                image: "favorite-img.png",
+                name: "お気に入り1",
+                description: "好きな作品やモチーフについてのメモをここに書けます。",
+                blocks: [
+                    { type: "heading", text: "好きなポイント" },
+                    { type: "text", text: "ここに好きな作品やモチーフのメモを自由に追加できます。" }
+                ]
+            },
+            {
+                id: "ill-1",
+                category: "illustration",
+                categoryLabel: "Illustration",
+                url: "",
+                image: "illustration-img.png",
+                name: "イラスト1",
+                description: "イラストのテーマや制作時期などをここに書けます。",
+                blocks: [
+                    { type: "heading", text: "作品について" },
+                    { type: "text", text: "使用ソフトや制作時間、テーマなどを自由に追加できます。" }
+                ]
+            }
+        ];
 
-function renderWorks() {
-  const grid = document.getElementById("work-grid");
-  if (!grid) return;
-  const keyword = document.getElementById("search")?.value.toLowerCase() || "";
-
-  const visibleList = getAllWorks().filter(c => {
-    const category = c.category || "作品";
-    const matchCategory = selectedCategory === "すべて" || category === selectedCategory;
-    const matchKeyword = (c.name + " " + (c.description || "") + " " + category).toLowerCase().includes(keyword);
-    return matchCategory && matchKeyword;
-  });
-
-  if (!visibleList.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
-      表示できる作品がありません。<br><br>
-      カテゴリや検索キーワードを変えてみてください。
-    </div>`;
-    return;
-  }
-
-  grid.innerHTML = visibleList.map(c => {
-    const category = c.category || "作品";
-    return `
-      <div class="work-card" onclick="openWork('${esc(c.id)}')">
-        ${c.image ? `<img src="${esc(c.image)}" alt="">` : `<div class="no-image">✦</div>`}
-        <div class="card-gradient"></div>
-        <span class="category-badge">${esc(category)}</span>
-        ${c.isFixed ? "" : `<button class="card-menu" onclick="event.stopPropagation();workMenu('${esc(c.id)}')">⋯</button>`}
-        <div class="card-info">
-          <h3>${esc(c.name)}</h3>
-          <p>${esc(c.description || "説明はありません")}</p>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function workMenu(id) {
-  const c = localWorks.find(x => x.id === id);
-  if (!c) return;
-  document.getElementById("modal-root").innerHTML = `
-    <div class="modal-bg" onclick="if(event.target===this)closeModal()">
-      <div class="modal" style="max-width:340px">
-        <h2>${esc(c.name)}</h2>
-        <div class="menu-actions">
-          <button class="secondary-btn" onclick="workModal('${esc(id)}')">作品を編集</button>
-          <button class="danger-btn" onclick="deleteWork('${esc(id)}')">削除</button>
-          <button class="secondary-btn" onclick="closeModal()">キャンセル</button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-/* ====== 作品追加・編集モーダル ====== */
-function workModal(id = null) {
-  const c = localWorks.find(x => x.id === id);
-  if (id && !c) return alert("HTMLに固定された作品はHTMLファイルを直接編集してください。");
-
-  const image = c?.image || "";
-  pendingWorkImage = "";
-  pendingCategory = c?.category || "サイト";
-
-  if (Array.isArray(c?.blocks) && c.blocks.length > 0) {
-    pendingBlocks = JSON.parse(JSON.stringify(c.blocks));
-  } else if (c?.detail) {
-    pendingBlocks = [{ id: uid(), type: "text", text: c.detail }];
-  } else {
-    pendingBlocks = [];
-  }
-
-  document.getElementById("modal-root").innerHTML = `
-    <div class="modal-bg" onclick="if(event.target===this)closeModal()">
-      <div class="modal">
-        <h2>${c ? "作品を編集" : "新しい作品"}</h2>
-        <div class="form-group">
-          <label>カテゴリ（カードの左上に表示されます）</label>
-          <select id="work-category" onchange="pendingCategory=this.value">
-            <option value="サイト" ${pendingCategory === "サイト" ? "selected" : ""}>サイト</option>
-            <option value="ゲーム" ${pendingCategory === "ゲーム" ? "selected" : ""}>ゲーム</option>
-            <option value="小説" ${pendingCategory === "小説" ? "selected" : ""}>小説</option>
-            <option value="その他" ${pendingCategory === "その他" ? "selected" : ""}>その他</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>作品のURL または HTMLファイル名（例: https://example.com / sosakunote.html）</label>
-          <input id="work-url" type="text" value="${esc(c?.url || "")}" placeholder="https://example.com または page.html">
-        </div>
-        <div class="form-group">
-          <label>表紙画像</label>
-          <input type="file" accept="image/*" onchange="previewWorkImage(this)">
-          <img id="work-image-preview" class="preview-image" src="${image}" style="${image ? "display:block" : ""}">
-        </div>
-        <div class="form-group">
-          <label>作品名</label>
-          <input id="work-name" value="${esc(c?.name || "")}" placeholder="作品名">
-        </div>
-        <div class="form-group">
-          <label>ひとこと説明（カードに表示）</label>
-          <input id="work-description" value="${esc(c?.description || "")}" placeholder="短いキャッチコピーなど">
-        </div>
-
-        <div class="form-group">
-          <label>紹介コンテンツ（小見出し・文章・画像を自由に組み合わせ）</label>
-          <div id="block-list" class="block-list"></div>
-          <div class="block-toolbar">
-            <button type="button" class="secondary-btn small-btn" onclick="addBlock('heading')">＋ 小見出し</button>
-            <button type="button" class="secondary-btn small-btn" onclick="addBlock('text')">＋ 文章</button>
-            <button type="button" class="secondary-btn small-btn" onclick="addBlock('image')">＋ 画像</button>
-          </div>
-        </div>
-
-        <div class="modal-actions">
-          <button class="secondary-btn" onclick="closeModal()">キャンセル</button>
-          <button class="primary-btn" onclick="saveWork('${esc(id || "")}')">保存する</button>
-        </div>
-      </div>
-    </div>
-  `;
-  renderBlockEditor();
-}
-
-function renderBlockEditor() {
-  const container = document.getElementById("block-list");
-  if (!container) return;
-
-  if (!pendingBlocks.length) {
-    container.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:1px;text-align:center;">
-      下のボタンから「小見出し」「文章」「画像」を追加して自由に紹介ページを作れます。
-    </div>`;
-    return;
-  }
-
-  container.innerHTML = pendingBlocks.map((b, i) => {
-    const label = b.type === "heading" ? "小見出し" : b.type === "image" ? "画像" : "文章";
-    let body = "";
-    if (b.type === "heading") {
-      body = `<input value="${esc(b.text || "")}" placeholder="小見出しを入力..." oninput="updateBlockText(${i}, this.value)">`;
-    } else if (b.type === "text") {
-      body = `<textarea placeholder="本文を入力（改行OK）..." oninput="updateBlockText(${i}, this.value)">${esc(b.text || "")}</textarea>`;
-    } else if (b.type === "image") {
-      body = `
-        <input type="file" accept="image/*" onchange="updateBlockImage(${i}, this)">
-        <img id="block-img-${i}" class="preview-image" src="${b.image || ""}" style="${b.image ? "display:block" : ""}">
-        <input style="margin-top:8px" value="${esc(b.caption || "")}" placeholder="画像のキャプション（任意）" oninput="updateBlockCaption(${i}, this.value)">
-      `;
-    }
-
-    return `
-      <div class="block-item">
-        <div class="block-header">
-          <span class="block-type-label">${label}</span>
-          <div class="block-controls">
-            <button type="button" class="icon-btn" onclick="moveBlock(${i}, -1)" ${i === 0 ? "disabled" : ""}>↑</button>
-            <button type="button" class="icon-btn" onclick="moveBlock(${i}, 1)" ${i === pendingBlocks.length - 1 ? "disabled" : ""}>↓</button>
-            <button type="button" class="icon-btn del" onclick="removeBlock(${i})">削除</button>
-          </div>
-        </div>
-        ${body}
-      </div>
-    `;
-  }).join("");
-}
-
-function addBlock(type) {
-  if (type === "image") {
-    pendingBlocks.push({ id: uid(), type: "image", image: "", caption: "" });
-  } else {
-    pendingBlocks.push({ id: uid(), type, text: "" });
-  }
-  renderBlockEditor();
-}
-
-function updateBlockText(index, value) {
-  if (pendingBlocks[index]) pendingBlocks[index].text = value;
-}
-
-function updateBlockCaption(index, value) {
-  if (pendingBlocks[index]) pendingBlocks[index].caption = value;
-}
-
-function updateBlockImage(index, input) {
-  if (!input.files[0]) return;
-  readImage(input.files[0], data => {
-    if (!pendingBlocks[index]) return;
-    pendingBlocks[index].image = data;
-    const img = document.getElementById(`block-img-${index}`);
-    if (img) {
-      img.src = data;
-      img.style.display = "block";
-    }
-  });
-}
-
-function moveBlock(index, dir) {
-  const target = index + dir;
-  if (target < 0 || target >= pendingBlocks.length) return;
-  const temp = pendingBlocks[index];
-  pendingBlocks[index] = pendingBlocks[target];
-  pendingBlocks[target] = temp;
-  renderBlockEditor();
-}
-
-function removeBlock(index) {
-  pendingBlocks.splice(index, 1);
-  renderBlockEditor();
-}
-
-function previewWorkImage(input) {
-  if (!input.files[0]) return;
-  readImage(input.files[0], data => {
-    pendingWorkImage = data;
-    const preview = document.getElementById("work-image-preview");
-    preview.src = data;
-    preview.style.display = "block";
-  });
-}
-
-function saveWork(id) {
-  const name = document.getElementById("work-name").value.trim();
-  if (!name) return alert("作品名を入力してください。");
-
-  const rawUrl = document.getElementById("work-url").value.trim();
-  if (rawUrl && !safeUrl(rawUrl)) {
-    return alert("URLは http://・https:// から始めるか、.html ファイル名を入力してください。");
-  }
-
-  let c = localWorks.find(x => x.id === id);
-  if (id && !c) return alert("編集する作品が見つかりません。");
-
-  const nextCategory = document.getElementById("work-category")?.value || pendingCategory || "サイト";
-
-  const cleanedBlocks = pendingBlocks.filter(b => {
-    if (b.type === "image") return Boolean(b.image);
-    return Boolean((b.text || "").trim());
-  });
-
-  if (!c) {
-    c = {
-      id: uid(),
-      category: nextCategory,
-      url: "",
-      name: "",
-      description: "",
-      blocks: [],
-      image: ""
-    };
-    localWorks.push(c);
-  } else {
-    delete c.ownerId;
-    delete c.visibility;
-    delete c.detail;
-    c.category = nextCategory;
-  }
-
-  c.name = name;
-  c.url = rawUrl;
-  c.description = document.getElementById("work-description").value;
-  c.blocks = cleanedBlocks;
-  if (pendingWorkImage) c.image = pendingWorkImage;
-  pendingWorkImage = "";
-  pendingBlocks = [];
-  save();
-  closeModal();
-  if (currentWorkId === c.id) openWork(c.id);
-  else showHome();
-}
-
-function deleteWork(id) {
-  const c = localWorks.find(x => x.id === id);
-  if (!c) return;
-  if (!confirm("この作品を削除しますか？")) return;
-  localWorks = localWorks.filter(x => x.id !== id);
-  save();
-  closeModal();
-  if (currentWorkId === id) showHome();
-  else renderWorks();
-}
-
-/* ====== 作品詳細（紹介画面） ====== */
-function openWork(id) {
-  currentWorkId = id;
-  const c = getWork(id);
-  if (!c) return showHome();
-  const category = c.category || "作品";
-  const url = safeUrl(c.url);
-
-  let blocks = Array.isArray(c.blocks) ? c.blocks : [];
-  if (!blocks.length && c.detail) {
-    blocks = [{ type: "text", text: c.detail }];
-  }
-
-  const contentHtml = blocks.length
-    ? blocks.map(b => {
-        if (b.type === "heading") {
-          return `<h2 class="content-heading">${esc(b.text)}</h2>`;
+        function esc(value) {
+            return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[c]));
         }
-        if (b.type === "text") {
-          return `<p class="content-text">${esc(b.text)}</p>`;
+
+        function safeUrl(url) {
+            const trimmed = String(url || "").trim();
+            if (!trimmed) return "";
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            if (!/^[a-z]+:/i.test(trimmed) && /\.html?(?:[?#].*)?$/i.test(trimmed)) return trimmed;
+            return "";
         }
-        if (b.type === "image" && b.image) {
-          return `
-            <figure class="content-figure">
-              <img src="${esc(b.image)}" alt="${esc(b.caption || c.name)}">
-              ${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}
-            </figure>
-          `;
+
+        function copyUrl(url) {
+            if (!url) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => alert("URLをコピーしました。"));
+            } else {
+                prompt("これをコピーしてください:", url);
+            }
         }
-        return "";
-      }).join("")
-    : `<p class="content-empty">紹介コンテンツはまだ登録されていません。</p>`;
 
-  const urlHeroHtml = url
-    ? `<div class="url-hero">
-         <a class="primary-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">作品を開く ↗</a>
-         <button class="secondary-btn" onclick="copyUrl('${esc(url)}')">コピー</button>
-       </div>`
-    : (c.isFixed ? "" : `
-       <div class="url-hero">
-         <button class="primary-btn" onclick="workModal('${esc(c.id)}')">URLを登録する</button>
-       </div>`);
+        // 各セクションの自動横スクロールを描画（少ない場合でも途切れないよう複製）
+        function renderMarquee(categoryKey, trackId) {
+            const track = document.getElementById(trackId);
+            if (!track) return;
+            const list = WORKS.filter((w) => w.category === categoryKey);
+            if (!list.length) return;
 
-  document.getElementById("app").innerHTML = `
-    <button class="back-btn" onclick="showHome()">← 作品一覧に戻る</button>
+            let repeated = [...list];
+            while (repeated.length < 4) {
+                repeated = repeated.concat(list);
+            }
 
-    ${urlHeroHtml}
+            const makeGroup = (isHidden) => `
+                <div class="marquee-group" ${isHidden ? 'aria-hidden="true"' : ''}>
+                    ${repeated.map((w) => `
+                        <a href="#detail" class="work-card" onclick="openWork('${esc(w.id)}'); return false;">
+                            <div class="work-card-img-wrap">
+                                <img src="${esc(w.image)}" alt="${isHidden ? '' : esc(w.name)}" class="work-card-img">
+                            </div>
+                            <span class="work-card-title">${esc(w.name)}</span>
+                        </a>
+                    `).join("")}
+                </div>
+            `;
 
-    <!-- 作品ビジュアル＆紹介 -->
-    <div class="detail-layout">
-      <div class="detail-cover-wrap">
-        ${c.image
-          ? `<img class="detail-cover" src="${esc(c.image)}" alt="${esc(c.name)}">`
-          : `<div class="detail-cover no-image">✦</div>`
+            track.innerHTML = makeGroup(false) + makeGroup(true);
         }
-      </div>
-      <div>
-        <div class="detail-meta">
-          <span class="tag">${esc(category)}</span>
-          ${c.isFixed ? `<span class="tag fixed">HTML固定</span>` : ""}
-        </div>
-        <h1 class="detail-title">${esc(c.name)}</h1>
-        ${c.description ? `<p class="detail-lead">${esc(c.description)}</p>` : ""}
 
-        <div class="detail-content">
-          ${contentHtml}
-        </div>
+        renderMarquee("favorite", "track-favorite");
+        renderMarquee("website", "track-website");
+        renderMarquee("game", "track-game");
+        renderMarquee("illustration", "track-illustration");
 
-        <div class="detail-actions">
-          ${c.isFixed
-            ? `<p class="fixed-note">※ この作品はHTML内の <code>FIXED_WORKS</code> から編集できます。</p>`
-            : `<button class="secondary-btn" onclick="workModal('${esc(c.id)}')">作品を編集</button>
-               <button class="danger-btn" onclick="deleteWork('${esc(c.id)}')">削除</button>`
-          }
-        </div>
-      </div>
-    </div>
-  `;
-}
+        // note風 詳細モーダル
+        const modal = document.getElementById("detailModal");
+        const modalContent = document.getElementById("modalContent");
 
-function closeModal() {
-  document.getElementById("modal-root").innerHTML = "";
-  pendingWorkImage = "";
-  pendingBlocks = [];
-}
+        function openWork(id) {
+            const w = WORKS.find((item) => item.id === id);
+            if (!w) return;
+            const url = safeUrl(w.url);
 
-showHome();
-</script>
+            const blocksHtml = (w.blocks || []).map((b) => {
+                if (b.type === "heading") {
+                    return `<h3 class="content-heading">${esc(b.text)}</h3>`;
+                }
+                if (b.type === "text") {
+                    return `<p class="content-text">${esc(b.text)}</p>`;
+                }
+                if (b.type === "image" && b.image) {
+                    return `
+                        <figure class="content-figure">
+                            <img src="${esc(b.image)}" alt="${esc(b.caption || w.name)}">
+                            ${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}
+                        </figure>
+                    `;
+                }
+                return "";
+            }).join("");
+
+            const actionHtml = url ? `
+                <div class="detail-url-hero">
+                    <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="detail-action-btn">${esc(w.btnLabel || "作品を開く ↗")}</a>
+                    <button type="button" class="detail-copy-btn" onclick="copyUrl('${esc(url)}')">URLをコピー</button>
+                </div>
+            ` : "";
+
+            modalContent.innerHTML = `
+                <button type="button" class="detail-close" onclick="closeModal()" aria-label="閉じる">×</button>
+                <p class="detail-category">${esc(w.categoryLabel || w.category)}</p>
+                <h3 class="detail-title" id="modalTitle">${esc(w.name)}</h3>
+                ${w.description ? `<p class="detail-lead">${esc(w.description)}</p>` : ""}
+                ${actionHtml}
+                ${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.name)}" class="detail-cover">` : ""}
+                <div class="detail-article">
+                    ${blocksHtml}
+                </div>
+            `;
+            modal.classList.add("is-open");
+            modal.scrollTop = 0;
+        }
+
+        function closeModal() {
+            modal.classList.remove("is-open");
+        }
+
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        // スクロールするとふわっと出るアニメーション
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-inview");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+        // 固定ミニナビの表示＆現在位置ハイライト
+        const stickyNav = document.getElementById("stickyNav");
+        const heroBox = document.getElementById("top");
+        const navLinks = stickyNav.querySelectorAll("a[data-section]");
+        const sections = document.querySelectorAll("section[id]");
+
+        const heroObserver = new IntersectionObserver((entries) => {
+            stickyNav.classList.toggle("is-visible", !entries[0].isIntersecting);
+        }, { threshold: 0.2 });
+        heroObserver.observe(heroBox);
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navLinks.forEach((link) => {
+                        link.classList.toggle("is-active", link.dataset.section === id);
+                    });
+                }
+            });
+        }, { rootMargin: "-40% 0px -50% 0px" });
+        sections.forEach((sec) => sectionObserver.observe(sec));
+    </script>
 </body>
 </html>
