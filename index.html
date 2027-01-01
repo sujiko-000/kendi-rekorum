@@ -329,8 +329,17 @@
             overflow: hidden;
         }
 
-        .showcase-section h2 {
-            margin: 0 0 24px 32px;
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 0 32px 24px;
+            flex-wrap: wrap;
+        }
+
+        .section-header h2 {
+            margin: 0;
             font-family: "Playfair Display", serif;
             font-size: clamp(1.8rem, 4vw, 2.5rem);
             font-weight: 900;
@@ -341,19 +350,51 @@
             display: inline-block;
         }
 
-        /* 自動横スクロールの枠 */
+        .more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: #fff;
+            color: #1e293b;
+            border: 2px solid #1e293b;
+            font-family: "Playfair Display", serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .more-btn:hover {
+            background: #1e293b;
+            color: #fff;
+            transform: translateX(3px);
+        }
+
+        /* 横スクロール枠（はみ出す時だけ .is-scrolling が付く） */
         .marquee-viewport {
             width: 100%;
             overflow: hidden;
+            padding-left: 32px;
+            box-sizing: border-box;
+        }
+
+        .marquee-viewport.is-scrolling {
+            padding-left: 0;
         }
 
         .marquee-track {
             display: flex;
             width: max-content;
+        }
+
+        .marquee-viewport.is-scrolling .marquee-track {
             animation: scroll-x 28s linear infinite;
         }
 
-        .marquee-viewport:hover .marquee-track {
+        .marquee-viewport.is-scrolling:hover .marquee-track {
             animation-play-state: paused;
         }
 
@@ -361,6 +402,14 @@
             display: flex;
             gap: 28px;
             padding-right: 28px;
+        }
+
+        .marquee-group-clone {
+            display: none;
+        }
+
+        .marquee-viewport.is-scrolling .marquee-group-clone {
+            display: flex;
         }
 
         @keyframes scroll-x {
@@ -554,7 +603,6 @@
             display: block;
         }
 
-        /* note風の自由ブロック表示（heading / text / image） */
         .detail-article {
             border-top: 2px dashed #e2e8f0;
             padding-top: 22px;
@@ -674,9 +722,16 @@
                 padding: 24px 0 28px;
             }
 
-            .showcase-section h2 {
-                margin-left: 20px;
-                margin-bottom: 18px;
+            .section-header {
+                margin: 0 20px 18px;
+            }
+
+            .marquee-viewport {
+                padding-left: 20px;
+            }
+
+            .marquee-viewport.is-scrolling {
+                padding-left: 0;
             }
 
             .work-card {
@@ -728,8 +783,11 @@
 
     <!-- FAVORITE -->
     <section id="favorite" class="showcase-section reveal">
-        <h2>FAVORITE</h2>
-        <div class="marquee-viewport">
+        <div class="section-header">
+            <h2>FAVORITE</h2>
+            <a href="favorite.html" class="more-btn">MORE →</a>
+        </div>
+        <div class="marquee-viewport" id="vp-favorite">
             <div class="marquee-track" id="track-favorite"></div>
         </div>
     </section>
@@ -738,8 +796,11 @@
 
     <!-- WEBSITE -->
     <section id="website" class="showcase-section reveal">
-        <h2>WEBSITE</h2>
-        <div class="marquee-viewport">
+        <div class="section-header">
+            <h2>WEBSITE</h2>
+            <a href="website.html" class="more-btn">MORE →</a>
+        </div>
+        <div class="marquee-viewport" id="vp-website">
             <div class="marquee-track" id="track-website"></div>
         </div>
     </section>
@@ -748,8 +809,11 @@
 
     <!-- GAME -->
     <section id="game" class="showcase-section reveal">
-        <h2>GAME</h2>
-        <div class="marquee-viewport">
+        <div class="section-header">
+            <h2>GAME</h2>
+            <a href="game.html" class="more-btn">MORE →</a>
+        </div>
+        <div class="marquee-viewport" id="vp-game">
             <div class="marquee-track" id="track-game"></div>
         </div>
     </section>
@@ -758,8 +822,11 @@
 
     <!-- ILLUSTRATION -->
     <section id="illustration" class="showcase-section reveal">
-        <h2>ILLUSTRATION</h2>
-        <div class="marquee-viewport">
+        <div class="section-header">
+            <h2>ILLUSTRATION</h2>
+            <a href="illustration.html" class="more-btn">MORE →</a>
+        </div>
+        <div class="marquee-viewport" id="vp-illustration">
             <div class="marquee-track" id="track-illustration"></div>
         </div>
     </section>
@@ -774,10 +841,6 @@
     </div>
 
     <script>
-        /* =========================================================
-           ★ 作品データ（前のポートフォリオのデータをそのまま引き継ぎ）
-           blocks に heading / text / image を並べるだけでnote風の詳細記事になります
-           ========================================================= */
         const WORKS = [
             {
                 id: "oc-nana",
@@ -955,38 +1018,52 @@
             }
         }
 
-        // 各セクションの自動横スクロールを描画（少ない場合でも途切れないよう複製）
-        function renderMarquee(categoryKey, trackId) {
-            const track = document.getElementById(trackId);
-            if (!track) return;
-            const list = WORKS.filter((w) => w.category === categoryKey);
-            if (!list.length) return;
+        const SECTIONS = [
+            { key: "favorite", vpId: "vp-favorite", trackId: "track-favorite" },
+            { key: "website", vpId: "vp-website", trackId: "track-website" },
+            { key: "game", vpId: "vp-game", trackId: "track-game" },
+            { key: "illustration", vpId: "vp-illustration", trackId: "track-illustration" }
+        ];
 
-            let repeated = [...list];
-            while (repeated.length < 4) {
-                repeated = repeated.concat(list);
+        function renderMarquee(section) {
+            const track = document.getElementById(section.trackId);
+            if (!track) return;
+            const list = WORKS.filter((w) => w.category === section.key);
+            if (!list.length) {
+                track.innerHTML = "";
+                return;
             }
 
-            const makeGroup = (isHidden) => `
-                <div class="marquee-group" ${isHidden ? 'aria-hidden="true"' : ''}>
-                    ${repeated.map((w) => `
-                        <a href="#detail" class="work-card" onclick="openWork('${esc(w.id)}'); return false;">
-                            <div class="work-card-img-wrap">
-                                <img src="${esc(w.image)}" alt="${isHidden ? '' : esc(w.name)}" class="work-card-img">
-                            </div>
-                            <span class="work-card-title">${esc(w.name)}</span>
-                        </a>
-                    `).join("")}
-                </div>
-            `;
+            const renderCards = (items, isHidden) => items.map((w) => `
+                <a href="#detail" class="work-card" onclick="openWork('${esc(w.id)}'); return false;">
+                    <div class="work-card-img-wrap">
+                        <img src="${esc(w.image)}" alt="${isHidden ? '' : esc(w.name)}" class="work-card-img">
+                    </div>
+                    <span class="work-card-title">${esc(w.name)}</span>
+                </a>
+            `).join("");
 
-            track.innerHTML = makeGroup(false) + makeGroup(true);
+            track.innerHTML = `
+                <div class="marquee-group" data-main-group="true">${renderCards(list, false)}</div>
+                <div class="marquee-group marquee-group-clone" aria-hidden="true">${renderCards(list, true)}</div>
+            `;
         }
 
-        renderMarquee("favorite", "track-favorite");
-        renderMarquee("website", "track-website");
-        renderMarquee("game", "track-game");
-        renderMarquee("illustration", "track-illustration");
+        // 作品が画面幅（ビューポート）に収まらないときだけ横スクロールさせる
+        function updateScrollStates() {
+            SECTIONS.forEach((section) => {
+                const vp = document.getElementById(section.vpId);
+                const mainGroup = vp?.querySelector('[data-main-group="true"]');
+                if (!vp || !mainGroup) return;
+
+                const isOverflowing = mainGroup.scrollWidth > vp.clientWidth;
+                vp.classList.toggle("is-scrolling", isOverflowing);
+            });
+        }
+
+        SECTIONS.forEach(renderMarquee);
+        window.addEventListener("load", updateScrollStates);
+        window.addEventListener("resize", updateScrollStates);
 
         // note風 詳細モーダル
         const modal = document.getElementById("detailModal");
@@ -1054,6 +1131,7 @@
                 if (entry.isIntersecting) {
                     entry.target.classList.add("is-inview");
                     observer.unobserve(entry.target);
+                    updateScrollStates();
                 }
             });
         }, { threshold: 0.15 });
